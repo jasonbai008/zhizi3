@@ -1,0 +1,2250 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path d="M0 510.723192c0 183.860349 97.037406 352.399002 255.361596 444.329177 158.32419 91.930175 352.399002 91.930175 510.723192 0 158.32419-91.930175 255.361596-260.468828 255.361596-444.329177 0-280.897756-229.825436-510.723192-510.723192-510.723192S0 229.825436 0 510.723192z" fill="%230C4CFF" opacity=".1"/><path d="M372.82793 403.471322c5.107232 5.107232 5.107232 10.214464 0 10.214464-15.321696 20.428928-30.643392 51.072319-30.643391 81.71571 0 40.857855 20.428928 76.608479 45.965087 97.037407 5.107232 5.107232 5.107232 10.214464 0 10.214464l-20.428928 35.750623c0 5.107232-5.107232 5.107232-10.214464 5.107232h-10.214463c-40.857855 0-71.501247 35.750623-71.501247 71.501247 0 40.857855 30.643392 71.501247 71.501247 71.501247 40.857855 0 71.501247-30.643392 71.501246-71.501247 0-20.428928-10.214464-35.750623-25.536159-51.072319l25.536159-45.965088c0-5.107232 5.107232-5.107232 10.214464-5.107232 10.214464 0 20.428928 5.107232 30.643392 5.107232 61.286783 0 107.25187-40.857855 122.573566-102.144638 0-5.107232 5.107232-5.107232 10.214464-5.107232h51.072319c5.107232 0 5.107232 0 10.214464 5.107232 10.214464 30.643392 35.750623 51.072319 66.394015 51.072319 40.857855 0 71.501247-30.643392 71.501247-71.501247 0-40.857855-30.643392-71.501247-71.501247-71.501247-30.643392 0-56.179551 20.428928-66.394015 45.965088 0 5.107232-5.107232 5.107232-10.214464 5.107232h-51.072319c-5.107232 0-10.214464-5.107232-10.214464-5.107232-10.214464-56.179551-61.286783-102.144638-122.573566-102.144639-20.428928 0-35.750623 5.107232-51.072319 10.214464h-10.214464l-30.643392-35.750623c-5.107232-5.107232-5.107232-5.107232 0-10.214464 5.107232-10.214464 5.107232-20.428928 5.107232-30.643392 0-40.857855-30.643392-71.501247-71.501247-71.501247-40.857855 0-71.501247 30.643392-71.501247 71.501247 0 40.857855 30.643392 71.501247 71.501247 71.501247 10.214464 0 10.214464 0 30.643392-5.107232h10.214464l30.643391 35.750624z" fill="%230C4CFF"/></svg>'
+    />
+    <title>智子3.0 · Live</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      :root {
+        color-scheme: light;
+        --ink: #15213a;
+        --muted: #77819a;
+        --blue: #5b7cff;
+        --cyan: #65d8ff;
+        --violet: #a47cff;
+        --danger: #ff6685;
+        --level: 0;
+      }
+
+      html {
+        min-width: 320px;
+        background: #f8faff;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100svh;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 18% 15%, rgba(113, 215, 255, 0.25), transparent 28%), radial-gradient(circle at 82% 75%, rgba(166, 128, 255, 0.2), transparent 30%),
+          linear-gradient(145deg, #ffffff 0%, #f5f8ff 48%, #fbf8ff 100%);
+        font-family: Inter, "SF Pro Display", "Segoe UI", sans-serif;
+        color: var(--ink);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.45;
+        background-image: radial-gradient(rgba(79, 99, 154, 0.18) 0.7px, transparent 0.7px);
+        background-size: 22px 22px;
+        mask-image: linear-gradient(to bottom, black, transparent 72%);
+      }
+
+      .app {
+        position: relative;
+        width: 100%;
+        min-height: 100svh;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        padding: clamp(24px, 4vw, 48px);
+        isolation: isolate;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        flex-shrink: 0;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .logo-mark {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        color: white;
+        background: linear-gradient(145deg, #7fdcff, #756dff 60%, #b776ff);
+        box-shadow: 0 8px 24px rgba(91, 124, 255, 0.28);
+      }
+
+      .live-badge {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 13px;
+        border: 1px solid rgba(120, 137, 181, 0.16);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.64);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 8px 30px rgba(75, 91, 132, 0.06);
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #b5bdce;
+        box-shadow: 0 0 0 4px rgba(181, 189, 206, 0.13);
+        transition: 0.35s ease;
+      }
+
+      .model-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        white-space: nowrap;
+        padding: 8px 12px 8px 9px;
+        border: 1px solid rgba(120, 137, 181, 0.16);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.64);
+        color: #5c6890;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 8px 30px rgba(75, 91, 132, 0.06);
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease,
+          box-shadow 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .model-chip:hover {
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.86);
+        border-color: rgba(117, 109, 238, 0.22);
+        box-shadow: 0 10px 28px rgba(91, 124, 255, 0.12);
+        transform: translateY(-1px);
+      }
+
+      .model-chip-icon {
+        width: 18px;
+        height: 18px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: white;
+        background: linear-gradient(145deg, #7fdcff, #756dff 60%, #b776ff);
+        box-shadow: 0 4px 10px rgba(91, 124, 255, 0.22);
+      }
+
+      .model-chip-icon svg {
+        width: 10px;
+        height: 10px;
+        display: block;
+      }
+
+      .voice-dialog.compact {
+        height: auto;
+        max-height: min(520px, 76vh);
+      }
+
+      .app.connected .status-dot {
+        background: #55d7b1;
+        box-shadow: 0 0 0 4px rgba(85, 215, 177, 0.14);
+      }
+
+      .stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 0;
+        /* padding-top: 2vh; */
+      }
+
+      .orb-enter {
+        width: clamp(230px, 34vw, 390px);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+      }
+
+      .app.intro .orb-enter {
+        transform: translateY(clamp(56px, 10vh, 96px)) scale(0.055);
+        animation: orbGrow 1.25s cubic-bezier(0.22, 0.82, 0.28, 1) both;
+      }
+
+      .orb-space {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        animation: float 6s ease-in-out 1.3s infinite;
+      }
+
+      .orb-space::before,
+      .orb-space::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .orb-space::before {
+        width: 84%;
+        height: 84%;
+        background: rgba(105, 183, 255, 0.14);
+        filter: blur(30px);
+        animation: breathe 4s ease-in-out infinite;
+      }
+
+      .orb-space::after {
+        width: 62%;
+        height: 20%;
+        bottom: 5%;
+        background: rgba(96, 111, 190, 0.16);
+        filter: blur(24px);
+        transform: perspective(200px) rotateX(68deg);
+      }
+
+      .orb-rings {
+        position: absolute;
+        width: 82%;
+        height: 82%;
+        border: 1px solid rgba(112, 130, 188, 0.13);
+        border-radius: 50%;
+        animation: ring 9s linear infinite;
+      }
+
+      .orb-rings::before,
+      .orb-rings::after {
+        content: "";
+        position: absolute;
+        inset: 8%;
+        border: 1px dashed rgba(103, 133, 218, 0.17);
+        border-radius: 50%;
+      }
+
+      .orb-rings::after {
+        inset: -11%;
+        border-style: solid;
+        border-color: rgba(139, 104, 230, 0.09);
+      }
+
+      .orb {
+        position: relative;
+        z-index: 2;
+        width: 48%;
+        height: 48%;
+        overflow: hidden;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 33% 28%, rgba(255, 255, 255, 0.98) 0 5%, rgba(164, 235, 255, 0.9) 17%, transparent 34%),
+          radial-gradient(circle at 68% 74%, #c28aff 0%, #8178ff 34%, transparent 63%), linear-gradient(145deg, #8eeaff 6%, #557eff 48%, #aa6df4 92%);
+        box-shadow:
+          inset -18px -20px 40px rgba(79, 49, 179, 0.24),
+          inset 12px 10px 26px rgba(255, 255, 255, 0.5),
+          0 24px 55px rgba(83, 104, 218, 0.28),
+          0 0 60px rgba(92, 205, 255, 0.18);
+        transition:
+          transform 0.55s cubic-bezier(0.2, 0.9, 0.2, 1),
+          filter 0.5s ease;
+        animation: orbIdle 4.2s ease-in-out 1.3s infinite;
+      }
+
+      .orb-mouth {
+        position: absolute;
+        z-index: 4;
+        width: 48%;
+        height: 48%;
+        left: 50%;
+        top: 50%;
+        overflow: hidden;
+        border-radius: 50%;
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        transform: translate(-50%, -50%);
+        transition:
+          opacity 0.18s ease,
+          visibility 0.18s ease;
+      }
+
+      .app.speaking .orb-mouth {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, -50%) scale(calc(0.94 + var(--level) * 0.38));
+      }
+
+      .orb-mouth svg {
+        display: block;
+        width: 58%;
+        height: auto;
+        max-width: none;
+        position: absolute;
+        left: 50%;
+        top: 66%;
+        transform: translate(-50%, -50%);
+        overflow: visible;
+        shape-rendering: geometricPrecision;
+      }
+
+      .orb::before,
+      .orb::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        border-radius: 46% 54% 58% 42%;
+        filter: blur(2px);
+        mix-blend-mode: screen;
+      }
+
+      .orb::before {
+        inset: 12% 28% 38% 9%;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(97, 222, 255, 0.08));
+        animation: liquid 5s ease-in-out infinite alternate;
+      }
+
+      .orb::after {
+        inset: 48% 8% 8% 42%;
+        background: rgba(255, 156, 244, 0.38);
+        animation: liquid 4s ease-in-out infinite alternate-reverse;
+      }
+
+      .app.connecting .orb {
+        animation: orbConnect 1.15s ease-in-out infinite;
+        filter: saturate(1.25);
+      }
+
+      .app.listening .orb,
+      .app.speaking .orb {
+        animation: none;
+        transform: scale(calc(0.94 + var(--level) * 0.38));
+        filter: saturate(calc(1.12 + var(--level) * 0.4)) brightness(calc(1 + var(--level) * 0.2));
+        box-shadow:
+          inset -18px -20px 40px rgba(79, 49, 179, 0.24),
+          inset 12px 10px 26px rgba(255, 255, 255, 0.5),
+          0 24px 55px rgba(83, 104, 218, calc(0.28 + var(--level) * 0.22)),
+          0 0 calc(36px + var(--level) * 92px) rgba(92, 205, 255, calc(0.16 + var(--level) * 0.48));
+        transition:
+          transform 40ms linear,
+          filter 0.2s ease,
+          box-shadow 40ms linear;
+      }
+
+      .app.listening .orb-space::before,
+      .app.speaking .orb-space::before {
+        animation: none;
+        transform: scale(calc(0.82 + var(--level) * 0.62));
+        opacity: calc(0.42 + var(--level) * 0.58);
+      }
+
+      .status {
+        min-height: 24px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        text-align: center;
+        transition: color 0.3s ease;
+      }
+
+      .status.ok {
+        color: #536482;
+      }
+
+      .status.error {
+        color: #e04f70;
+      }
+
+      .controls {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: clamp(4px, 2vh, 18px);
+      }
+
+      .action-wrap {
+        display: flex;
+        justify-content: center;
+      }
+
+      .app.intro .action-wrap {
+        animation: btnJelly 0.95s linear 0.4s both;
+      }
+
+      #actionBtn {
+        position: relative;
+        min-width: min(260px, 82vw);
+        border: 0;
+        border-radius: 999px;
+        padding: 17px 30px;
+        overflow: hidden;
+        color: white;
+        background: linear-gradient(110deg, #5577f4, #7668ee 54%, #a067e7);
+        box-shadow:
+          0 16px 35px rgba(94, 99, 220, 0.25),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          opacity 0.2s;
+      }
+
+      #actionBtn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
+        transform: translateX(-120%);
+        transition: transform 0.65s ease;
+      }
+
+      #actionBtn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 42px rgba(94, 99, 220, 0.32);
+      }
+
+      #actionBtn:hover::before {
+        transform: translateX(120%);
+      }
+
+      #actionBtn:active {
+        transform: translateY(0) scale(0.98);
+      }
+
+      #actionBtn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+
+      #actionBtn.ending {
+        background: linear-gradient(110deg, #f26883, #e7547a);
+        box-shadow: 0 16px 35px rgba(226, 83, 119, 0.2);
+      }
+
+      .hint {
+        color: #a0a8ba;
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        margin-top: 10px;
+      }
+
+      .voice-trigger {
+        display: inline-flex;
+        align-items: center;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .voice-trigger::before,
+      .voice-trigger::after {
+        font-weight: 400;
+        transition:
+          color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .voice-trigger::before {
+        content: "[";
+        margin-right: 5px;
+      }
+
+      .voice-trigger::after {
+        content: "]";
+        margin-left: 5px;
+      }
+
+      .voice-trigger.female {
+        color: #c45b8a;
+      }
+
+      .voice-trigger.female::before,
+      .voice-trigger.female::after {
+        color: rgba(196, 91, 138, 0.42);
+      }
+
+      .voice-trigger.female:hover,
+      .voice-trigger.female:hover::before,
+      .voice-trigger.female:hover::after {
+        color: #d46a99;
+      }
+
+      .voice-trigger.male {
+        color: #4d6fd6;
+      }
+
+      .voice-trigger.male::before,
+      .voice-trigger.male::after {
+        color: rgba(77, 111, 214, 0.42);
+      }
+
+      .voice-trigger.male:hover,
+      .voice-trigger.male:hover::before,
+      .voice-trigger.male:hover::after {
+        color: #5b7cff;
+      }
+
+      .voice-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: none;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .voice-modal.open {
+        display: grid;
+      }
+
+      .voice-modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(28, 36, 62, 0.32);
+        backdrop-filter: blur(12px);
+      }
+
+      .voice-dialog {
+        position: relative;
+        width: min(360px, 92vw);
+        height: min(480px, 72vh);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 24px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 255, 0.94));
+        box-shadow:
+          0 28px 70px rgba(62, 78, 140, 0.22),
+          0 0 0 1px rgba(120, 137, 181, 0.08);
+      }
+
+      .voice-dialog-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+        padding: 18px 18px 12px 20px;
+      }
+
+      .voice-dialog-header h2 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .voice-close {
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 10px;
+        background: rgba(120, 137, 181, 0.1);
+        color: #66708a;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .voice-close:hover {
+        background: rgba(120, 137, 181, 0.18);
+        color: var(--ink);
+      }
+
+      .voice-list {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 4px 12px 16px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 137, 181, 0.45) transparent;
+      }
+
+      .voice-list::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .voice-list::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: rgba(120, 137, 181, 0.38);
+      }
+
+      .voice-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        margin: 0 0 6px;
+        padding: 12px 14px;
+        border: 1px solid transparent;
+        border-radius: 16px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .voice-item:hover {
+        background: rgba(91, 124, 255, 0.06);
+      }
+
+      .voice-item.selected {
+        border-color: rgba(117, 109, 238, 0.22);
+        background: linear-gradient(135deg, rgba(91, 124, 255, 0.1), rgba(160, 103, 231, 0.08));
+        box-shadow: 0 8px 20px rgba(91, 124, 255, 0.08);
+      }
+
+      .voice-item-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+      }
+
+      .voice-item-name {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .voice-item-name.female {
+        color: #c45b8a;
+      }
+
+      .voice-item-name.male {
+        color: #4d6fd6;
+      }
+
+      .voice-item-desc {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .voice-item-check {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #7fdcff, #756dff 60%, #b776ff);
+        color: white;
+        font-size: 12px;
+        opacity: 0;
+        transform: scale(0.8);
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .voice-item.selected .voice-item-check {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(4px);
+        }
+
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: scale(0.9);
+          opacity: 0.55;
+        }
+
+        50% {
+          transform: scale(1.12);
+          opacity: 1;
+        }
+      }
+
+      @keyframes ring {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes liquid {
+        to {
+          transform: translate(14%, 9%) rotate(24deg) scale(1.18);
+          border-radius: 58% 42% 38% 62%;
+        }
+      }
+
+      @keyframes orbIdle {
+        0%,
+        100% {
+          transform: scale(0.96) rotate(-2deg);
+        }
+
+        50% {
+          transform: scale(1.04) rotate(2deg);
+        }
+      }
+
+      @keyframes orbConnect {
+        0%,
+        100% {
+          transform: scale(0.9);
+        }
+
+        50% {
+          transform: scale(1.08);
+        }
+      }
+
+      @keyframes orbListen {
+        0%,
+        100% {
+          transform: scale(0.96);
+          box-shadow:
+            0 22px 52px rgba(83, 104, 218, 0.3),
+            0 0 0 0 rgba(100, 210, 255, 0.18);
+        }
+
+        50% {
+          transform: scale(1.08);
+          box-shadow:
+            0 28px 65px rgba(83, 104, 218, 0.35),
+            0 0 0 20px rgba(100, 210, 255, 0);
+        }
+      }
+
+      @keyframes orbSpeak {
+        from {
+          transform: scale(0.96) skewX(-1deg);
+        }
+
+        to {
+          transform: scale(1.12) skewX(1deg);
+        }
+      }
+
+      @keyframes orbGrow {
+        from {
+          transform: translateY(clamp(56px, 10vh, 96px)) scale(0.055);
+        }
+
+        to {
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes btnJelly {
+        0% {
+          transform: scale(0.72);
+          opacity: 0;
+        }
+
+        28% {
+          transform: scale(1.16);
+          opacity: 1;
+        }
+
+        46% {
+          transform: scale(0.88);
+        }
+
+        62% {
+          transform: scale(1.08);
+        }
+
+        76% {
+          transform: scale(0.95);
+        }
+
+        88% {
+          transform: scale(1.03);
+        }
+
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @media (max-height: 650px) {
+        .app {
+          padding-block: 22px;
+        }
+
+        .orb-enter {
+          width: 230px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .model-chip-label {
+          max-width: 72px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .app {
+          padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+        }
+
+        .controls {
+          padding-bottom: 30px;
+        }
+
+        .status {
+          margin-top: 4vh;
+        }
+      }
+    </style>
+    <script src="./lottie.min.js"></script>
+  </head>
+
+  <body>
+    <main id="app" class="app intro">
+      <div class="header">
+        <div class="logo">
+          <span class="logo-mark" aria-hidden="true">✦</span>
+          <span>智子 LIVE</span>
+        </div>
+        <div class="header-actions">
+          <button id="modelTrigger" class="model-chip" type="button" aria-haspopup="dialog" aria-label="切换语音模型">
+            <span class="model-chip-icon" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="none">
+                <path d="M6 1.1l1.18 2.39 2.64.38-1.91 1.86.45 2.63L6 7.12 3.64 8.36l.45-2.63-1.91-1.86 2.64-.38L6 1.1z" fill="currentColor" />
+              </svg>
+            </span>
+            <span id="modelTriggerLabel" class="model-chip-label">3.1 Flash</span>
+          </button>
+          <div class="live-badge"><span class="status-dot"></span><span id="badgeText">离线</span></div>
+        </div>
+      </div>
+      <section class="stage" aria-live="polite">
+        <div class="orb-enter">
+          <div class="orb-space" aria-hidden="true">
+            <div class="orb-rings"></div>
+            <div class="orb"></div>
+            <div id="orbMouthPlayer" class="orb-mouth" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div id="status" class="status">你好，我是来自三体星系的智子</div>
+      </section>
+      <div class="controls">
+        <div class="action-wrap">
+          <button id="actionBtn" type="button">开启实时对话</button>
+        </div>
+        <div class="hint">当前声音 <button type="button" id="voiceTrigger" class="voice-trigger female">Zephyr</button></div>
+      </div>
+    </main>
+    <div id="voiceModal" class="voice-modal" aria-hidden="true">
+      <div class="voice-modal-backdrop" data-voice-close></div>
+      <div class="voice-dialog" role="dialog" aria-modal="true" aria-labelledby="voiceModalTitle">
+        <div class="voice-dialog-header">
+          <h2 id="voiceModalTitle">选择声音</h2>
+          <button type="button" class="voice-close" data-voice-close aria-label="关闭">×</button>
+        </div>
+        <div id="voiceList" class="voice-list"></div>
+      </div>
+    </div>
+    <div id="modelModal" class="voice-modal" aria-hidden="true">
+      <div class="voice-modal-backdrop" data-model-close></div>
+      <div class="voice-dialog compact" role="dialog" aria-modal="true" aria-labelledby="modelModalTitle">
+        <div class="voice-dialog-header">
+          <h2 id="modelModalTitle">选择 Live 模型</h2>
+          <button type="button" class="voice-close" data-model-close aria-label="关闭">×</button>
+        </div>
+        <div id="modelList" class="voice-list"></div>
+      </div>
+    </div>
+    <script>
+      "use strict";
+      // ======================================================
+      // Gemini
+      // ======================================================
+      const MODELS = [
+        {
+          id: "gemini-4-live",
+          short: "4 Live",
+          name: "Gemini 4 Live",
+          desc: "统一实时语音，默认更快首包，可配置思考",
+        },
+        {
+          id: "gemini-3.8-live",
+          short: "3.8 Live",
+          name: "Gemini 3.8 Live",
+          desc: "低延迟语音，交错推理",
+        },
+        {
+          id: "gemini-3.1-flash-live-preview",
+          short: "3.1 Flash",
+          name: "Gemini 3.1 Flash Live",
+          desc: "低延迟实时对话，默认轻量思考",
+        },
+        {
+          id: "gemini-2.5-flash-native-audio-preview-12-2025",
+          short: "2.5 Native",
+          name: "Gemini 2.5 Native Audio",
+          desc: "早期原生音频 Live，低延迟语音对话",
+        },
+      ];
+      const MODEL_IDS = new Set(MODELS.map((model) => model.id));
+      const DEFAULT_MODEL = "gemini-4-live";
+      const MODEL_STORAGE_KEY = "zhiziLiveModel";
+      let currentModel = DEFAULT_MODEL;
+      // 页面独立托管，实时语音接口固定指向 live Worker
+      const API_ORIGIN = "https://live.jasonbai.dpdns.org";
+      const LIVE_WS_URL = API_ORIGIN.replace(/^http/, "ws") + "/live";
+      // ======================================================
+      // WebSocket
+      // ======================================================
+      let ws = null;
+      let connected = false;
+      let setupComplete = false;
+      let connecting = false;
+      let talking = false;
+      let manualClosing = false;
+      // ======================================================
+      // Audio
+      // ======================================================
+      let inputContext = null;
+      let outputContext = null;
+      let mediaStream = null;
+      let sourceNode = null;
+      let processorNode = null;
+      let silentGain = null;
+      // 连接成功后播放一次，须在点击手势里先解锁
+      const STREAM_START_URL = "./stream-start.ogg";
+      let streamStartAudio = null;
+      // ======================================================
+      // AI Audio Queue
+      // ======================================================
+      const activeAudioSources = new Set();
+      let nextPlayTime = 0;
+      let speakingTimer = null;
+      let inputLevel = 0;
+      let displayLevel = 0;
+      let orbVisualRaf = 0;
+      let inputAnalyser = null;
+      let inputAnalyserBytes = null;
+      let outputAnalyser = null;
+      let outputAnalyserBytes = null;
+      let mouthWanted = false;
+      let mouthBound = false;
+      let mouthAnim = null;
+      // ======================================================
+      // Text
+      //
+      // Gemini Live 的 inputTranscription / outputTranscription
+      // 每次只给增量片段，必须拼接，不能覆盖。
+      // turnComplete 可能早于最后几段字幕到达，
+      // 所以收口时不要丢掉当前 AI 气泡。
+      // ======================================================
+      let userTranscript = "";
+      let aiTranscript = "";
+      // ======================================================
+      // Screen Wake Lock
+      // 通话中请求屏幕常亮，避免手机不触碰页面就息屏。
+      // ======================================================
+      let screenWakeLock = null;
+      let wakeLockWanted = false;
+      let wakeLockVideo = null;
+      // ======================================================
+      // DOM
+      // ======================================================
+      const appEl = document.getElementById("app");
+      const statusEl = document.getElementById("status");
+      const badgeTextEl = document.getElementById("badgeText");
+      const actionBtn = document.getElementById("actionBtn");
+      window.setTimeout(() => {
+        appEl.classList.remove("intro");
+      }, 2100);
+      const voiceTrigger = document.getElementById("voiceTrigger");
+      const voiceModal = document.getElementById("voiceModal");
+      const voiceListEl = document.getElementById("voiceList");
+      const modelTrigger = document.getElementById("modelTrigger");
+      const modelTriggerLabel = document.getElementById("modelTriggerLabel");
+      const modelModal = document.getElementById("modelModal");
+      const modelListEl = document.getElementById("modelList");
+      const VOICE_STORAGE_KEY = "zhiziLiveVoice";
+      const VOICES = [
+        { name: "Zephyr", desc: "明亮、清脆", gender: "female" },
+        { name: "Puck", desc: "活泼、轻快", gender: "male" },
+        { name: "Charon", desc: "信息感强、沉稳", gender: "male" },
+        { name: "Kore", desc: "坚定、有力量", gender: "female" },
+        { name: "Fenrir", desc: "兴奋、激昂", gender: "male" },
+        { name: "Leda", desc: "年轻、青春", gender: "female" },
+        { name: "Orus", desc: "坚定、有力", gender: "male" },
+        { name: "Aoede", desc: "轻松、自然", gender: "female" },
+        { name: "Callirrhoe", desc: "随和、轻松", gender: "female" },
+        { name: "Autonoe", desc: "明亮、清晰", gender: "female" },
+        { name: "Enceladus", desc: "气声、轻柔", gender: "male" },
+        { name: "Iapetus", desc: "清晰、干净", gender: "male" },
+        { name: "Umbriel", desc: "随和、放松", gender: "male" },
+        { name: "Algieba", desc: "顺滑、柔和", gender: "male" },
+        { name: "Despina", desc: "顺滑、柔和", gender: "female" },
+        { name: "Erinome", desc: "清晰、明快", gender: "female" },
+        { name: "Algenib", desc: "沙哑、粗粝", gender: "male" },
+        { name: "Rasalgethi", desc: "信息感强、稳重", gender: "male" },
+        { name: "Laomedeia", desc: "活泼、欢快", gender: "female" },
+        { name: "Achernar", desc: "柔和、温柔", gender: "female" },
+        { name: "Alnilam", desc: "坚定、沉着", gender: "male" },
+        { name: "Schedar", desc: "平稳、均衡", gender: "male" },
+        { name: "Gacrux", desc: "成熟、稳重", gender: "female" },
+        { name: "Pulcherrima", desc: "直接、积极", gender: "male" },
+        { name: "Achird", desc: "友好、亲切", gender: "male" },
+        { name: "Zubenelgenubi", desc: "随意、自然", gender: "male" },
+        { name: "Vindemiatrix", desc: "温和、柔和", gender: "female" },
+        { name: "Sadachbia", desc: "活泼、有活力", gender: "male" },
+        { name: "Sadaltager", desc: "博学、专业", gender: "male" },
+        { name: "Sulafat", desc: "温暖、亲和", gender: "female" },
+      ];
+      const VOICE_NAMES = new Set(VOICES.map((voice) => voice.name));
+      let currentVoice = "Zephyr";
+      // ======================================================
+      // UI
+      // ======================================================
+      function setStatus(text, type = "") {
+        statusEl.textContent = text;
+        statusEl.className = "status";
+        if (type) {
+          statusEl.classList.add(type);
+        }
+      }
+
+      function setVisualState(state = "") {
+        appEl.classList.remove("connecting", "connected", "listening", "speaking");
+        if (state) {
+          appEl.classList.add(state);
+        }
+        if (["connected", "listening", "speaking"].includes(state)) {
+          appEl.classList.add("connected");
+        }
+        setMouthSpeaking(state === "speaking");
+      }
+
+      function bindMouthPlayer() {
+        if (mouthBound) {
+          return;
+        }
+        const el = document.getElementById("orbMouthPlayer");
+        if (!el || typeof lottie === "undefined") {
+          return;
+        }
+        mouthBound = true;
+        mouthAnim = lottie.loadAnimation({
+          container: el,
+          renderer: "svg",
+          loop: true,
+          autoplay: false,
+          path: "./talk.json",
+          rendererSettings: {
+            preserveAspectRatio: "xMidYMid meet",
+            progressiveLoad: false,
+            hideOnTransparent: true,
+            viewBoxOnly: true,
+          },
+        });
+        mouthAnim.addEventListener("DOMLoaded", () => {
+          if (mouthWanted) {
+            mouthAnim.play();
+          }
+        });
+      }
+
+      function setMouthSpeaking(on) {
+        mouthWanted = on;
+        bindMouthPlayer();
+        const player = mouthAnim;
+        if (!player) {
+          return;
+        }
+        try {
+          if (on) {
+            if (player.isPaused) {
+              player.play();
+            }
+          } else {
+            player.stop();
+            player.goToAndStop(0, true);
+          }
+        } catch (error) {
+          console.error("[CLIENT] Mouth animation failed:", error);
+        }
+      }
+
+      function boostVoiceLevel(rms) {
+        return Math.min(1, Math.pow(Math.max(0, rms) * 5.6, 0.6));
+      }
+
+      function applyOrbLevel(value) {
+        document.documentElement.style.setProperty("--level", String(Math.max(0, Math.min(1, value))));
+      }
+
+      function setMicLevel(value) {
+        inputLevel = Math.max(0, Math.min(1, value));
+        startOrbVisual();
+      }
+
+      function analyserVoiceLevel(analyser, bytes) {
+        if (!analyser || !bytes) {
+          return 0;
+        }
+        analyser.getByteTimeDomainData(bytes);
+        let sum = 0;
+        for (let i = 0; i < bytes.length; i++) {
+          const v = (bytes[i] - 128) / 128;
+          sum += v * v;
+        }
+        return boostVoiceLevel(Math.sqrt(sum / bytes.length));
+      }
+
+      function ensureInputAnalyser(context) {
+        if (!inputAnalyser) {
+          inputAnalyser = context.createAnalyser();
+          inputAnalyser.fftSize = 512;
+          inputAnalyser.smoothingTimeConstant = 0.18;
+          inputAnalyserBytes = new Uint8Array(inputAnalyser.fftSize);
+        }
+        return inputAnalyser;
+      }
+
+      function ensureOutputAnalyser() {
+        if (!outputContext) {
+          outputContext = new AudioContext();
+        }
+        if (!outputAnalyser) {
+          outputAnalyser = outputContext.createAnalyser();
+          outputAnalyser.fftSize = 512;
+          outputAnalyser.smoothingTimeConstant = 0.22;
+          outputAnalyserBytes = new Uint8Array(outputAnalyser.fftSize);
+          outputAnalyser.connect(outputContext.destination);
+        }
+        return outputAnalyser;
+      }
+
+      function readMicLevel() {
+        if (!talking || !inputAnalyser) {
+          return inputLevel;
+        }
+        return analyserVoiceLevel(inputAnalyser, inputAnalyserBytes);
+      }
+
+      function readPlaybackLevel() {
+        if (!outputAnalyser || activeAudioSources.size === 0) {
+          return 0;
+        }
+        return analyserVoiceLevel(outputAnalyser, outputAnalyserBytes);
+      }
+
+      function startOrbVisual() {
+        if (orbVisualRaf) {
+          return;
+        }
+        const tick = () => {
+          const raw = Math.max(readMicLevel(), readPlaybackLevel());
+          const speed = raw > displayLevel ? 0.62 : 0.24;
+          displayLevel += (raw - displayLevel) * speed;
+          if (displayLevel < 0.008) {
+            displayLevel = 0;
+          }
+          applyOrbLevel(displayLevel);
+          if (talking || activeAudioSources.size > 0 || displayLevel > 0.01) {
+            orbVisualRaf = requestAnimationFrame(tick);
+          } else {
+            orbVisualRaf = 0;
+            applyOrbLevel(0);
+          }
+        };
+        orbVisualRaf = requestAnimationFrame(tick);
+      }
+
+      function stopOrbVisual() {
+        if (orbVisualRaf) {
+          cancelAnimationFrame(orbVisualRaf);
+          orbVisualRaf = 0;
+        }
+        inputLevel = 0;
+        displayLevel = 0;
+        applyOrbLevel(0);
+      }
+      function ensureStreamStartAudio() {
+        if (!streamStartAudio) {
+          streamStartAudio = new Audio(STREAM_START_URL);
+          streamStartAudio.preload = "auto";
+        }
+        return streamStartAudio;
+      }
+      // 点击时用静音播放解锁，连接完成后再出声，避免被自动播放策略拦住
+      function primeStreamStartAudio() {
+        const audio = ensureStreamStartAudio();
+        audio.volume = 0;
+        const playPromise = audio.play();
+        if (!playPromise) {
+          audio.volume = 1;
+          return;
+        }
+        playPromise
+          .then(() => {
+            // 真正开播后 volume 已是 1，这里不能再 pause，否则会把提示音掐掉
+            if (audio.volume === 0) {
+              audio.pause();
+              audio.currentTime = 0;
+              audio.volume = 1;
+            }
+          })
+          .catch(() => {
+            audio.volume = 1;
+          });
+      }
+      function playStreamStartAudio() {
+        const audio = ensureStreamStartAudio();
+        audio.volume = 1;
+        audio.currentTime = 0;
+        const playPromise = audio.play();
+        if (!playPromise) {
+          return;
+        }
+        playPromise.catch((error) => {
+          console.error("[CLIENT] Stream start audio failed:", error);
+        });
+      }
+      function stopStreamStartAudio() {
+        if (!streamStartAudio) {
+          return;
+        }
+        streamStartAudio.pause();
+        streamStartAudio.currentTime = 0;
+      }
+      // ======================================================
+      // Voice Picker
+      // ======================================================
+      function loadSavedVoice() {
+        try {
+          const saved = localStorage.getItem(VOICE_STORAGE_KEY);
+          if (saved && VOICE_NAMES.has(saved)) {
+            return saved;
+          }
+        } catch (_) {}
+        return "Zephyr";
+      }
+      function persistVoice(name) {
+        try {
+          localStorage.setItem(VOICE_STORAGE_KEY, name);
+        } catch (_) {}
+      }
+      function renderVoiceList() {
+        voiceListEl.innerHTML = "";
+        for (const voice of VOICES) {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "voice-item" + (voice.name === currentVoice ? " selected" : "");
+          item.dataset.voice = voice.name;
+          item.innerHTML =
+            '<span class="voice-item-copy">' +
+            '<span class="voice-item-name"></span>' +
+            '<span class="voice-item-desc"></span>' +
+            "</span>" +
+            '<span class="voice-item-check" aria-hidden="true">✓</span>';
+          const nameEl = item.querySelector(".voice-item-name");
+          nameEl.textContent = voice.name;
+          nameEl.classList.add(voice.gender === "female" ? "female" : "male");
+          item.querySelector(".voice-item-desc").textContent = voice.desc;
+          voiceListEl.appendChild(item);
+        }
+      }
+      function getVoiceGender(name) {
+        const voice = VOICES.find((item) => item.name === name);
+        return voice && voice.gender === "female" ? "female" : "male";
+      }
+      function setCurrentVoice(name, persist = true) {
+        if (!VOICE_NAMES.has(name)) {
+          return;
+        }
+        currentVoice = name;
+        voiceTrigger.textContent = name;
+        voiceTrigger.classList.remove("female", "male");
+        voiceTrigger.classList.add(getVoiceGender(name));
+        if (persist) {
+          persistVoice(name);
+        }
+        for (const item of voiceListEl.querySelectorAll(".voice-item")) {
+          item.classList.toggle("selected", item.dataset.voice === name);
+        }
+      }
+      function openVoiceModal() {
+        if (connected || connecting) {
+          alert("通话中不能切换声音");
+          return;
+        }
+        renderVoiceList();
+        voiceModal.classList.add("open");
+        voiceModal.setAttribute("aria-hidden", "false");
+        const selected = voiceListEl.querySelector(".voice-item.selected");
+        if (selected) {
+          selected.scrollIntoView({ block: "nearest" });
+        }
+      }
+      function closeVoiceModal() {
+        voiceModal.classList.remove("open");
+        voiceModal.setAttribute("aria-hidden", "true");
+      }
+      currentVoice = loadSavedVoice();
+      setCurrentVoice(currentVoice, false);
+      renderVoiceList();
+      voiceTrigger.addEventListener("click", openVoiceModal);
+      voiceModal.addEventListener("click", (event) => {
+        const target = event.target;
+        if (target.closest("[data-voice-close]")) {
+          closeVoiceModal();
+          return;
+        }
+        const item = target.closest(".voice-item");
+        if (item && item.dataset.voice) {
+          setCurrentVoice(item.dataset.voice);
+          closeVoiceModal();
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") {
+          return;
+        }
+        if (voiceModal.classList.contains("open")) {
+          closeVoiceModal();
+        }
+        if (modelModal.classList.contains("open")) {
+          closeModelModal();
+        }
+      });
+      // ======================================================
+      // Model Picker
+      // ======================================================
+      function getModelById(id) {
+        return MODELS.find((model) => model.id === id) || MODELS.find((model) => model.id === DEFAULT_MODEL);
+      }
+      function loadSavedModel() {
+        try {
+          const saved = localStorage.getItem(MODEL_STORAGE_KEY);
+          if (saved && MODEL_IDS.has(saved)) {
+            return saved;
+          }
+        } catch (_) {}
+        return DEFAULT_MODEL;
+      }
+      function persistModel(id) {
+        try {
+          localStorage.setItem(MODEL_STORAGE_KEY, id);
+        } catch (_) {}
+      }
+      function renderModelList() {
+        modelListEl.innerHTML = "";
+        for (const model of MODELS) {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "voice-item" + (model.id === currentModel ? " selected" : "");
+          item.dataset.model = model.id;
+          item.innerHTML =
+            '<span class="voice-item-copy">' +
+            '<span class="voice-item-name"></span>' +
+            '<span class="voice-item-desc"></span>' +
+            "</span>" +
+            '<span class="voice-item-check" aria-hidden="true">✓</span>';
+          item.querySelector(".voice-item-name").textContent = model.name;
+          item.querySelector(".voice-item-desc").textContent = model.desc;
+          modelListEl.appendChild(item);
+        }
+      }
+      function setCurrentModel(id, persist = true) {
+        if (!MODEL_IDS.has(id)) {
+          return;
+        }
+        currentModel = id;
+        const model = getModelById(id);
+        modelTriggerLabel.textContent = model.short;
+        modelTrigger.setAttribute("aria-label", "切换语音模型，当前为 " + model.name);
+        if (persist) {
+          persistModel(id);
+        }
+        for (const item of modelListEl.querySelectorAll(".voice-item")) {
+          item.classList.toggle("selected", item.dataset.model === id);
+        }
+      }
+      function openModelModal() {
+        if (connected || connecting) {
+          alert("通话中不能切换模型");
+          return;
+        }
+        renderModelList();
+        modelModal.classList.add("open");
+        modelModal.setAttribute("aria-hidden", "false");
+      }
+      function closeModelModal() {
+        modelModal.classList.remove("open");
+        modelModal.setAttribute("aria-hidden", "true");
+      }
+      currentModel = loadSavedModel();
+      setCurrentModel(currentModel, false);
+      renderModelList();
+      modelTrigger.addEventListener("click", openModelModal);
+      modelModal.addEventListener("click", (event) => {
+        const target = event.target;
+        if (target.closest("[data-model-close]")) {
+          closeModelModal();
+          return;
+        }
+        const item = target.closest(".voice-item");
+        if (item && item.dataset.model) {
+          setCurrentModel(item.dataset.model);
+          closeModelModal();
+        }
+      });
+      // ======================================================
+      // Screen Wake Lock
+      //
+      // 优先用 Screen Wake Lock API（需用户手势，点按钮时申请）。
+      // 页面切到后台会被系统自动释放，回到前台再申请。
+      // 不支持或申请失败时，用隐藏的静音循环视频兜底。
+      // ======================================================
+      async function requestScreenWakeLock() {
+        wakeLockWanted = true;
+        if (document.visibilityState !== "visible") {
+          return;
+        }
+        if (navigator.wakeLock && navigator.wakeLock.request) {
+          try {
+            if (screenWakeLock) {
+              return;
+            }
+            screenWakeLock = await navigator.wakeLock.request("screen");
+            screenWakeLock.addEventListener("release", () => {
+              console.log("[CLIENT] Screen wake lock released");
+              screenWakeLock = null;
+            });
+            console.log("[CLIENT] Screen wake lock acquired");
+            stopWakeLockFallback();
+            return;
+          } catch (error) {
+            console.warn("[CLIENT] Screen wake lock failed:", error);
+          }
+        }
+        startWakeLockFallback();
+      }
+      function releaseScreenWakeLock() {
+        wakeLockWanted = false;
+        if (screenWakeLock) {
+          try {
+            screenWakeLock.release();
+          } catch (_) {}
+          screenWakeLock = null;
+        }
+        stopWakeLockFallback();
+      }
+      function startWakeLockFallback() {
+        if (wakeLockVideo) {
+          const playPromise = wakeLockVideo.play();
+          if (playPromise && playPromise.catch) {
+            playPromise.catch((error) => {
+              console.warn("[CLIENT] Wake lock video play failed:", error);
+            });
+          }
+          return;
+        }
+        const video = document.createElement("video");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("webkit-playsinline", "");
+        video.setAttribute("x5-playsinline", "");
+        video.setAttribute("muted", "");
+        video.setAttribute("aria-hidden", "true");
+        video.muted = true;
+        video.defaultMuted = true;
+        video.autoplay = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.style.cssText = "position:fixed;left:-10px;top:-10px;width:1px;height:1px;opacity:0;pointer-events:none;";
+        const canvas = document.createElement("canvas");
+        canvas.width = 1;
+        canvas.height = 1;
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.fillStyle = "#000";
+          ctx.fillRect(0, 0, 1, 1);
+        }
+        if (typeof canvas.captureStream === "function") {
+          video.srcObject = canvas.captureStream(1);
+        }
+        document.body.appendChild(video);
+        wakeLockVideo = video;
+        const playPromise = video.play();
+        if (playPromise && playPromise.catch) {
+          playPromise.catch((error) => {
+            console.warn("[CLIENT] Wake lock video play failed:", error);
+          });
+        }
+      }
+      function stopWakeLockFallback() {
+        if (!wakeLockVideo) {
+          return;
+        }
+        try {
+          wakeLockVideo.pause();
+        } catch (_) {}
+        try {
+          wakeLockVideo.srcObject = null;
+          wakeLockVideo.removeAttribute("src");
+          wakeLockVideo.load();
+        } catch (_) {}
+        if (wakeLockVideo.parentNode) {
+          wakeLockVideo.parentNode.removeChild(wakeLockVideo);
+        }
+        wakeLockVideo = null;
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && wakeLockWanted) {
+          requestScreenWakeLock();
+        }
+      });
+      // ======================================================
+      // Base64
+      // ======================================================
+      function arrayBufferToBase64(buffer) {
+        const bytes = new Uint8Array(buffer);
+        let binary = "";
+        const chunkSize = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          const chunk = bytes.subarray(i, Math.min(i + chunkSize, bytes.length));
+          binary += String.fromCharCode(...chunk);
+        }
+        return btoa(binary);
+      }
+      function base64ToArrayBuffer(base64) {
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return bytes.buffer;
+      }
+      // ======================================================
+      // WebSocket Message → Text
+      //
+      // Cloudflare WebSocket Proxy 可能把 Gemini 返回的数据
+      // 交给浏览器时变成 Blob。
+      //
+      // 这是这次问题的关键修复。
+      // ======================================================
+      async function websocketDataToText(data) {
+        // -----------------------------------------------
+        // String
+        // -----------------------------------------------
+        if (typeof data === "string") {
+          return data;
+        }
+        // -----------------------------------------------
+        // Blob
+        // -----------------------------------------------
+        if (data instanceof Blob) {
+          console.log("[CLIENT] WebSocket message is Blob:", data.size, data.type);
+          return await data.text();
+        }
+        // -----------------------------------------------
+        // ArrayBuffer
+        // -----------------------------------------------
+        if (data instanceof ArrayBuffer) {
+          console.log("[CLIENT] WebSocket message is ArrayBuffer:", data.byteLength);
+          return new TextDecoder("utf-8").decode(data);
+        }
+        // -----------------------------------------------
+        // TypedArray / DataView
+        // -----------------------------------------------
+        if (ArrayBuffer.isView(data)) {
+          console.log("[CLIENT] WebSocket message is TypedArray");
+          return new TextDecoder("utf-8").decode(data.buffer);
+        }
+        // -----------------------------------------------
+        // 其他类型
+        // -----------------------------------------------
+        console.warn("[CLIENT] Unknown WebSocket data type:", data);
+        return null;
+      }
+      // ======================================================
+      // PCM Float32 → PCM16
+      // ======================================================
+      function floatTo16BitPCM(float32Array) {
+        const buffer = new ArrayBuffer(float32Array.length * 2);
+        const view = new DataView(buffer);
+        for (let i = 0; i < float32Array.length; i++) {
+          const sample = Math.max(-1, Math.min(1, float32Array[i]));
+          const value = sample < 0 ? sample * 0x8000 : sample * 0x7fff;
+          view.setInt16(i * 2, value, true);
+        }
+        return buffer;
+      }
+      // ======================================================
+      // Downsample → 16kHz
+      // ======================================================
+      function downsampleTo16k(buffer, inputSampleRate) {
+        if (inputSampleRate === 16000) {
+          return buffer;
+        }
+        const ratio = inputSampleRate / 16000;
+        const newLength = Math.round(buffer.length / ratio);
+        const result = new Float32Array(newLength);
+        let offsetBuffer = 0;
+        for (let i = 0; i < newLength; i++) {
+          const nextOffsetBuffer = Math.round((i + 1) * ratio);
+          let accum = 0;
+          let count = 0;
+          for (let j = offsetBuffer; j < nextOffsetBuffer && j < buffer.length; j++) {
+            accum += buffer[j];
+            count++;
+          }
+          result[i] = count ? accum / count : 0;
+          offsetBuffer = nextOffsetBuffer;
+        }
+        return result;
+      }
+      // ======================================================
+      // Connect
+      // ======================================================
+      async function connect() {
+        if (connected || connecting) {
+          return;
+        }
+        connecting = true;
+        manualClosing = false;
+        actionBtn.disabled = true;
+        actionBtn.textContent = "正在连接…";
+        badgeTextEl.textContent = "连接中";
+        setVisualState("connecting");
+        setStatus("正在建立安全连接");
+        const wsUrl = LIVE_WS_URL;
+        console.log("[CLIENT] Connecting:", wsUrl);
+        try {
+          ws = new WebSocket(wsUrl);
+        } catch (error) {
+          connecting = false;
+          console.error("[CLIENT] WebSocket create failed:", error);
+          actionBtn.disabled = false;
+          actionBtn.textContent = "重新尝试";
+          badgeTextEl.textContent = "离线";
+          setVisualState();
+          setStatus("WebSocket 创建失败", "error");
+          releaseScreenWakeLock();
+          return;
+        }
+        // ====================================================
+        // WebSocket Open
+        // ====================================================
+        ws.onopen = () => {
+          console.log("[CLIENT] WebSocket connected");
+          connected = true;
+          connecting = false;
+          setupComplete = false;
+          setStatus("WebSocket 已连接，正在初始化 Gemini...", "ok");
+          // ==================================================
+          // Gemini Live Setup
+          // ==================================================
+          const selectedModel = getModelById(currentModel);
+          const setup = {
+            model: `models/${selectedModel.id}`,
+            generationConfig: {
+              responseModalities: ["AUDIO"],
+              speechConfig: {
+                voiceConfig: {
+                  prebuiltVoiceConfig: {
+                    voiceName: currentVoice,
+                  },
+                },
+              },
+            },
+            systemInstruction: {
+              parts: [
+                {
+                  text: "你是一个友善、自然、简洁的中文语音助手。" + "像朋友一样和用户聊天。" + "回答不要太长，尽量自然。" + "尽量使用中文回答。",
+                },
+              ],
+            },
+            inputAudioTranscription: {},
+            outputAudioTranscription: {},
+          };
+          const setupMessage = {
+            setup,
+          };
+          console.log("[CLIENT] Sending setup:", setupMessage);
+          try {
+            ws.send(JSON.stringify(setupMessage));
+          } catch (error) {
+            console.error("[CLIENT] Setup send failed:", error);
+            setStatus("发送 Gemini setup 失败", "error");
+          }
+        };
+        // ====================================================
+        // WebSocket Message
+        // ====================================================
+        ws.onmessage = handleGeminiMessage;
+        // ====================================================
+        // WebSocket Error
+        // ====================================================
+        ws.onerror = (event) => {
+          console.error("[CLIENT] WebSocket error:", event);
+          setStatus("WebSocket 连接错误，请查看控制台", "error");
+        };
+        // ====================================================
+        // WebSocket Close
+        // ====================================================
+        ws.onclose = (event) => {
+          console.log("[CLIENT] WebSocket closed:", event.code, event.reason);
+          connected = false;
+          connecting = false;
+          setupComplete = false;
+          talking = false;
+          actionBtn.disabled = false;
+          actionBtn.textContent = manualClosing ? "开启实时对话" : "重新开启对话";
+          actionBtn.classList.remove("ending");
+          badgeTextEl.textContent = "离线";
+          setVisualState();
+          stopMicrophone(false);
+          stopAudioPlayback();
+          stopStreamStartAudio();
+          resetTranscriptState();
+          releaseScreenWakeLock();
+          if (!manualClosing) {
+            setStatus("连接已中断，请重新尝试", "error");
+          } else {
+            setStatus("对话已结束，随时可以再次开始");
+          }
+        };
+      }
+      // ======================================================
+      // Gemini Message
+      // ======================================================
+      async function handleGeminiMessage(event) {
+        const text = await websocketDataToText(event.data);
+        if (!text) {
+          return;
+        }
+        let message;
+        try {
+          message = JSON.parse(text);
+        } catch (error) {
+          console.error("[CLIENT] Gemini returned invalid JSON:", text, error);
+          return;
+        }
+        console.log("[CLIENT] Gemini:", message);
+        // ====================================================
+        // Setup Complete
+        // ====================================================
+        if (message.setupComplete) {
+          console.log("[CLIENT] Gemini setupComplete!");
+          setupComplete = true;
+          actionBtn.disabled = false;
+          actionBtn.textContent = "结束实时对话";
+          actionBtn.classList.add("ending");
+          badgeTextEl.textContent = "实时";
+          setVisualState("connected");
+          setStatus("连接成功，正在开启麦克风", "ok");
+          // Gemini setup 完成才算连接建立，此时先播一次开场提示音
+          playStreamStartAudio();
+          try {
+            await startMicrophone();
+          } catch (error) {
+            console.error("[CLIENT] Microphone error:", error);
+            stopMicrophone(false);
+            setStatus("无法访问麦克风，请检查浏览器权限", "error");
+          }
+          return;
+        }
+        // ====================================================
+        // Gemini Error
+        // ====================================================
+        if (message.error) {
+          console.error("[CLIENT] Gemini error:", message.error);
+          const errorMessage = typeof message.error === "string" ? message.error : JSON.stringify(message.error, null, 2);
+          console.error("[CLIENT] Gemini error detail:", errorMessage);
+          setStatus("Gemini 返回错误", "error");
+          return;
+        }
+        // ====================================================
+        // Server Content
+        // ====================================================
+        const serverContent = message.serverContent;
+        if (!serverContent) {
+          return;
+        }
+        // ====================================================
+        // 用户语音转文字（增量片段）
+        // ====================================================
+        if (serverContent.inputTranscription) {
+          showUserText(serverContent.inputTranscription.text);
+        }
+        // ====================================================
+        // AI 语音转文字（增量片段）
+        // ====================================================
+        if (serverContent.outputTranscription) {
+          showAIText(serverContent.outputTranscription.text);
+        }
+        // ====================================================
+        // AI 音频
+        // ====================================================
+        if (serverContent.modelTurn && Array.isArray(serverContent.modelTurn.parts)) {
+          for (const part of serverContent.modelTurn.parts) {
+            if (part.inlineData && part.inlineData.data) {
+              playPCM(part.inlineData.data);
+            }
+          }
+        }
+        // ====================================================
+        // 用户打断 AI
+        // ====================================================
+        if (serverContent.interrupted) {
+          console.log("[CLIENT] Gemini detected interruption");
+          stopAudioPlayback();
+          sealUserTranscript();
+        }
+        // ====================================================
+        // 当前 Turn 完成
+        //
+        // 只收口用户气泡。AI 气泡留下，
+        // 让随后迟到的 outputTranscription 继续拼到同一句。
+        // ====================================================
+        if (serverContent.turnComplete) {
+          console.log("[CLIENT] Gemini turn complete");
+          sealUserTranscript();
+        }
+      }
+      // ======================================================
+      // User Text
+      // ======================================================
+      function showUserText(fragment) {
+        if (!fragment) {
+          return;
+        }
+        userTranscript += fragment;
+      }
+      // ======================================================
+      // AI Text
+      // ======================================================
+      function showAIText(fragment) {
+        if (!fragment) {
+          return;
+        }
+        aiTranscript += fragment;
+      }
+      // ======================================================
+      // 收口用户气泡
+      //
+      // 下一句用户转录会开新气泡。
+      // AI 气泡不在这里丢掉，避免 turnComplete 后字幕被拆开。
+      // ======================================================
+      function sealUserTranscript() {
+        userTranscript = "";
+        aiTranscript = "";
+      }
+      function resetTranscriptState() {
+        userTranscript = "";
+        aiTranscript = "";
+      }
+      // ======================================================
+      // Start Microphone
+      // ======================================================
+      async function startMicrophone() {
+        if (!connected || !setupComplete) {
+          setStatus("Gemini 尚未准备好", "error");
+          return;
+        }
+        if (talking) {
+          return;
+        }
+        // ====================================================
+        // 获取麦克风
+        // ====================================================
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+          },
+        });
+        // ====================================================
+        // Input AudioContext
+        // ====================================================
+        inputContext = new AudioContext();
+        await inputContext.resume();
+        // ====================================================
+        // Output AudioContext
+        // ====================================================
+        if (!outputContext) {
+          outputContext = new AudioContext();
+        }
+        await outputContext.resume();
+        // ====================================================
+        // MediaStreamSource
+        // ====================================================
+        sourceNode = inputContext.createMediaStreamSource(mediaStream);
+        // ====================================================
+        // ScriptProcessor
+        // ====================================================
+        processorNode = inputContext.createScriptProcessor(4096, 1, 1);
+        processorNode.onaudioprocess = (event) => {
+          if (!talking) {
+            return;
+          }
+          if (!ws || ws.readyState !== WebSocket.OPEN) {
+            return;
+          }
+          const input = event.inputBuffer.getChannelData(0);
+          const downsampled = downsampleTo16k(input, inputContext.sampleRate);
+          const pcm16 = floatTo16BitPCM(downsampled);
+          const base64 = arrayBufferToBase64(pcm16);
+          const message = {
+            realtimeInput: {
+              audio: {
+                data: base64,
+                mimeType: "audio/pcm;rate=16000",
+              },
+            },
+          };
+          try {
+            ws.send(JSON.stringify(message));
+          } catch (error) {
+            console.error("[CLIENT] Audio send failed:", error);
+          }
+        };
+        // ====================================================
+        // 连接 Audio Nodes
+        // ====================================================
+        sourceNode.connect(ensureInputAnalyser(inputContext));
+        sourceNode.connect(processorNode);
+        silentGain = inputContext.createGain();
+        silentGain.gain.value = 0;
+        processorNode.connect(silentGain);
+        silentGain.connect(inputContext.destination);
+        // ====================================================
+        // 开始说话
+        // ====================================================
+        talking = true;
+        setVisualState("listening");
+        setStatus("我在听，请自然地说话", "ok");
+        startOrbVisual();
+        console.log("[CLIENT] Microphone started");
+      }
+      // ======================================================
+      // Stop Microphone
+      //
+      // sendAudioStreamEnd = true
+      // 表示本轮输入音频结束。
+      // ======================================================
+      function stopMicrophone(sendAudioStreamEnd = true) {
+        const wasTalking = talking;
+        talking = false;
+        setMicLevel(0);
+        // ====================================================
+        // 通知 Gemini 音频输入结束
+        // ====================================================
+        if (sendAudioStreamEnd && wasTalking && ws && ws.readyState === WebSocket.OPEN) {
+          try {
+            ws.send(
+              JSON.stringify({
+                realtimeInput: {
+                  audioStreamEnd: true,
+                },
+              }),
+            );
+            console.log("[CLIENT] Sent audioStreamEnd");
+          } catch (error) {
+            console.error("[CLIENT] Failed to send audioStreamEnd:", error);
+          }
+        }
+        // ====================================================
+        // ScriptProcessor
+        // ====================================================
+        if (processorNode) {
+          try {
+            processorNode.disconnect();
+          } catch (_) {}
+          processorNode.onaudioprocess = null;
+          processorNode = null;
+        }
+        // ====================================================
+        // Silent Gain
+        // ====================================================
+        if (silentGain) {
+          try {
+            silentGain.disconnect();
+          } catch (_) {}
+          silentGain = null;
+        }
+        // ====================================================
+        // Source
+        // ====================================================
+        if (sourceNode) {
+          try {
+            sourceNode.disconnect();
+          } catch (_) {}
+          sourceNode = null;
+        }
+        // ====================================================
+        // MediaStream
+        // ====================================================
+        if (mediaStream) {
+          mediaStream.getTracks().forEach((track) => {
+            try {
+              track.stop();
+            } catch (_) {}
+          });
+          mediaStream = null;
+        }
+        // ====================================================
+        // Input AudioContext
+        // ====================================================
+        if (inputContext) {
+          try {
+            inputContext.close();
+          } catch (_) {}
+          inputContext = null;
+        }
+        inputAnalyser = null;
+        inputAnalyserBytes = null;
+        // ====================================================
+        // UI
+        // ====================================================
+        if (connected) {
+          setVisualState("connected");
+        }
+      }
+      // ======================================================
+      // Play Gemini PCM
+      // ======================================================
+      async function playPCM(base64) {
+        if (!base64) {
+          return;
+        }
+        // ====================================================
+        // Output AudioContext
+        // ====================================================
+        if (!outputContext) {
+          outputContext = new AudioContext();
+        }
+        if (outputContext.state === "suspended") {
+          try {
+            await outputContext.resume();
+          } catch (error) {
+            console.error("[CLIENT] Output AudioContext resume failed:", error);
+            return;
+          }
+        }
+        // ====================================================
+        // Base64 → PCM16
+        // ====================================================
+        const buffer = base64ToArrayBuffer(base64);
+        const int16 = new Int16Array(buffer);
+        if (!int16.length) {
+          return;
+        }
+        // ====================================================
+        // Gemini:
+        //
+        // PCM16
+        // 24kHz
+        // Mono
+        // ====================================================
+        const audioBuffer = outputContext.createBuffer(1, int16.length, 24000);
+        const channel = audioBuffer.getChannelData(0);
+        for (let i = 0; i < int16.length; i++) {
+          channel[i] = int16[i] / 32768;
+        }
+        // ====================================================
+        // AudioBufferSource
+        // ====================================================
+        const source = outputContext.createBufferSource();
+        source.buffer = audioBuffer;
+        source.connect(ensureOutputAnalyser());
+        activeAudioSources.add(source);
+        source.onended = () => {
+          activeAudioSources.delete(source);
+        };
+        // ====================================================
+        // 连续播放
+        // ====================================================
+        const now = outputContext.currentTime;
+        if (nextPlayTime < now) {
+          nextPlayTime = now;
+        }
+        try {
+          source.start(nextPlayTime);
+          nextPlayTime += audioBuffer.duration;
+          startOrbVisual();
+          setVisualState("speaking");
+          setStatus("正在回应你", "ok");
+          if (speakingTimer) {
+            clearTimeout(speakingTimer);
+          }
+          const remainingMs = Math.max(0, (nextPlayTime - outputContext.currentTime) * 1000);
+          speakingTimer = setTimeout(() => {
+            if (talking) {
+              setVisualState("listening");
+              setStatus("我在听，请继续", "ok");
+            }
+          }, remainingMs + 120);
+        } catch (error) {
+          console.error("[CLIENT] Audio source start failed:", error);
+          activeAudioSources.delete(source);
+        }
+      }
+      // ======================================================
+      // Stop AI Audio
+      // ======================================================
+      function stopAudioPlayback() {
+        console.log("[CLIENT] Stop AI audio playback");
+        // ====================================================
+        // 停止已经创建的所有音频节点
+        // ====================================================
+        for (const source of activeAudioSources) {
+          try {
+            source.stop();
+          } catch (_) {}
+          try {
+            source.disconnect();
+          } catch (_) {}
+        }
+        activeAudioSources.clear();
+        if (speakingTimer) {
+          clearTimeout(speakingTimer);
+          speakingTimer = null;
+        }
+        // ====================================================
+        // 清空播放时间线
+        // ====================================================
+        if (outputContext) {
+          nextPlayTime = outputContext.currentTime;
+        } else {
+          nextPlayTime = 0;
+        }
+        if (appEl.classList.contains("speaking")) {
+          if (talking && connected) {
+            setVisualState("listening");
+          } else if (connected) {
+            setVisualState("connected");
+          } else {
+            setMouthSpeaking(false);
+          }
+        } else {
+          setMouthSpeaking(false);
+        }
+      }
+      // ======================================================
+      // Start / End Button
+      // ======================================================
+      bindMouthPlayer();
+      actionBtn.addEventListener("click", async () => {
+        if (connected || connecting) {
+          manualClosing = true;
+          actionBtn.disabled = true;
+          setStatus("正在结束对话");
+          releaseScreenWakeLock();
+          stopMicrophone(true);
+          stopAudioPlayback();
+          stopStreamStartAudio();
+          stopOrbVisual();
+          if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+            ws.close(1000, "Conversation ended");
+          }
+          return;
+        }
+        // 必须在用户点击手势里申请，否则 iOS Safari 会拒绝 Wake Lock
+        // 同时解锁开场提示音，等 setupComplete 后再真正播放
+        primeStreamStartAudio();
+        await requestScreenWakeLock();
+        await connect();
+      });
+      // ======================================================
+      // Page Close
+      // ======================================================
+      window.addEventListener("beforeunload", () => {
+        manualClosing = true;
+        releaseScreenWakeLock();
+        stopMicrophone(false);
+        stopAudioPlayback();
+        stopStreamStartAudio();
+        stopOrbVisual();
+        if (ws && ws.readyState === WebSocket.OPEN) {
+          try {
+            ws.close(1000, "Page closed");
+          } catch (_) {}
+        }
+      });
+    </script>
+  </body>
+</html>
