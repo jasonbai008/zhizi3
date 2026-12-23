@@ -957,7 +957,8 @@
           id: "gemini-2.5-flash-native-audio-preview-12-2025",
           short: "2.5 Native",
           name: "Gemini 2.5 Native Audio",
-          desc: "早期原生音频 Live，低延迟语音对话",
+          desc: "早期原生音频 Live，支持联网搜索",
+          search: true,
         },
       ];
       const MODEL_IDS = new Set(MODELS.map((model) => model.id));
@@ -1739,6 +1740,10 @@
             inputAudioTranscription: {},
             outputAudioTranscription: {},
           };
+          // 2.5 Native Audio 的 Live 会话支持 Google Search grounding
+          if (selectedModel.search) {
+            setup.tools = [{ googleSearch: {} }];
+          }
           const setupMessage = {
             setup,
           };
