@@ -887,7 +887,7 @@
                 <path d="M6 1.1l1.18 2.39 2.64.38-1.91 1.86.45 2.63L6 7.12 3.64 8.36l.45-2.63-1.91-1.86 2.64-.38L6 1.1z" fill="currentColor" />
               </svg>
             </span>
-            <span id="modelTriggerLabel" class="model-chip-label">3.1 Flash</span>
+            <span id="modelTriggerLabel" class="model-chip-label">3.8 Flash</span>
           </button>
           <div class="live-badge"><span class="status-dot"></span><span id="badgeText">离线</span></div>
         </div>
@@ -936,6 +936,12 @@
       // ======================================================
       const MODELS = [
         {
+          id: "gemini-live-1",
+          short: "Live 1",
+          name: "Gemini Live 1",
+          desc: "最新生产级语音模型，70+ 语言",
+        },
+        {
           id: "gemini-4-live",
           short: "4 Live",
           name: "Gemini 4 Live",
@@ -962,7 +968,7 @@
         },
       ];
       const MODEL_IDS = new Set(MODELS.map((model) => model.id));
-      const DEFAULT_MODEL = "gemini-4-live";
+      const DEFAULT_MODEL = "gemini-3.8-live";
       const MODEL_STORAGE_KEY = "zhiziLiveModel";
       let currentModel = DEFAULT_MODEL;
       // 页面独立托管，实时语音接口固定指向 live Worker
